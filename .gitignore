@@ -10,3 +10,7 @@ build/
 venv/
 .env
 *.log
+
+# Rust
+/target/
+/Cargo.lock.bak

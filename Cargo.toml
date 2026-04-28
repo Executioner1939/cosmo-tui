@@ -1,0 +1,42 @@
+[package]
+name = "cosmo-tui"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "A terminal dashboard for NASA's open data — live world map, asteroid tracker, space weather, ISS tracker, and more."
+authors = ["Rahul <info@opsential.co.in>"]
+license = "MIT"
+repository = "https://github.com/irahulstomar/cosmo-tui"
+homepage = "https://github.com/irahulstomar/cosmo-tui"
+readme = "README.md"
+keywords = ["nasa", "tui", "terminal", "dashboard", "space"]
+categories = ["command-line-utilities", "science"]
+
+[[bin]]
+name = "cosmo"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+
+ratatui = "0.29"
+crossterm = { version = "0.28", features = ["event-stream"] }
+
+clap = { version = "4", features = ["derive"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+color-eyre = "0.6"
+thiserror = "2"
+
+directories = "5"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
